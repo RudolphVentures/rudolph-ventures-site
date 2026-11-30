@@ -165,6 +165,33 @@ ul.offers strong { display: block; color: var(--ink); font-size: 17px; font-weig
 
 footer { border-top: 1px solid var(--rule); padding-block: 32px 64px; font-size: 13px; color: var(--muted); display: grid; gap: 8px; }
 footer p { max-width: 70ch; }
+
+/* --- redesign additions --- */
+.hero{display:grid;grid-template-columns:1fr;gap:34px;align-items:center;}
+@media(min-width:860px){.hero{grid-template-columns:1.05fr .95fr;gap:56px;}}
+.hero-sub{margin-top:22px;max-width:46ch;color:var(--muted);font-size:clamp(16px,1.8vw,19px);}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;}
+.rv-btn{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:13px 20px;border-radius:2px;display:inline-flex;align-items:center;gap:8px;}
+.rv-btn.primary{background:var(--ink);color:var(--paper);}
+.rv-btn.primary:hover{background:var(--accent);color:#fff;}
+.rv-btn.ghost{color:var(--ink);border:1px solid var(--rule);}
+.rv-btn.ghost:hover{border-color:var(--accent);color:var(--accent);}
+.rv-reel{position:relative;background:var(--tile);border-radius:6px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 18px 44px -24px rgba(19,41,75,.55);}
+.rv-reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.rv-proof{background:var(--ink);border-radius:6px;padding:16px 22px;margin:4px 0 2px;}
+.rv-proof .inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px 20px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tile-muted);}
+.rv-proof .inner .k{color:var(--tile-ink);}
+.rv-proof .dot{opacity:.5;}
+#advisory .text{max-width:none;}
+.rv-cards{display:grid;grid-template-columns:1fr;gap:16px;margin-top:6px;}
+@media(min-width:620px){.rv-cards{grid-template-columns:1fr 1fr;}}
+.rv-card{border:1px solid var(--rule);border-radius:6px;padding:20px 20px 22px;background:var(--paper);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;}
+.rv-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px -22px rgba(19,41,75,.45);border-color:var(--accent);}
+.rv-ico{width:38px;height:38px;border-radius:5px;display:flex;align-items:center;justify-content:center;background:rgba(58,92,140,.12);color:var(--accent);margin-bottom:14px;}
+.rv-ico svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.rv-card h3{margin:0 0 7px;font-size:16px;font-weight:600;color:var(--ink);}
+.rv-card p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0;}
+.rv-card .tag{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:9px;}
 </style>
 </head>
 <body>
@@ -187,29 +214,50 @@ footer p { max-width: 70ch; }
 <div class="wrap">
   <main id="top">
     <div class="hero">
-      <p class="tagline">Cybersecurity &amp; digital-regulation strategy &middot; advisory &amp; media</p>
-      <h1>Turn geopolitical uncertainty into competitive advantage</h1>
-      <p class="lede">Rudolph Ventures is a Brussels-based strategic advisory and media company led by Trevor H. Rudolph, whose career spans the White House, the technology industry, and the Fortune 500 business world. As a former government official and global government affairs executive, Trevor has crafted government policy, helped build a startup, and counseled multinational businesses on how to navigate geopolitical tensions between great powers.</p>
+      <div class="hero-copy">
+        <p class="tagline">Cybersecurity &amp; digital-regulation strategy</p>
+        <h1>Turn geopolitical uncertainty into competitive advantage</h1>
+        <p class="hero-sub">Strategic counsel to boards and executives navigating the cybersecurity and digital regulations reshaping global markets &mdash; NIS2, DORA, the Cyber Resilience Act and the AI&nbsp;Act.</p>
+        <div class="cta-row">
+          <a class="rv-btn primary" href="#advisory">Work with Trevor &rarr;</a>
+          <a class="rv-btn ghost" href="#watch">Watch the reel</a>
+        </div>
+      </div>
+      <div class="rv-reel">
+        <iframe src="https://www.youtube.com/embed/mLF1fyYps98?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=mLF1fyYps98&amp;controls=0&amp;modestbranding=1&amp;playsinline=1&amp;rel=0" title="Memo: Random teaser" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="rv-proof">
+      <div class="inner">
+        <span class="k">Featured &amp; staged:</span>
+        <span>The White House</span><span class="dot">&middot;</span>
+        <span>Atlantic Council</span><span class="dot">&middot;</span>
+        <span>RSA Conference</span><span class="dot">&middot;</span>
+        <span>CGTN</span><span class="dot">&middot;</span>
+        <span>GovWare</span><span class="dot">&middot;</span>
+        <span>S4</span>
+      </div>
     </div>
 
     <section id="advisory">
       <div class="label">Advisory</div>
       <div class="text">
         <p class="strategic">Strategic counsel to boards, executives, and associations navigating the cybersecurity and digital regulations reshaping global markets &mdash; turning regulatory and geopolitical uncertainty into competitive advantage.</p>
-        <ul class="list offers">
-          <li><strong>Cybersecurity and digital regulatory strategy</strong>NIS2, DORA, the Cyber Resilience Act and the AI Act: what they require, how they interact, and how to turn a strong compliance posture into a market advantage rather than a cost.</li>
-          <li><strong>Regulatory and legislative strategy</strong>The &ldquo;Regulatory Law of Motion&rdquo; tells us that any regulatory action in one region will see an equal and opposite reaction in competing regions of the world. Design your firm&rsquo;s regulatory strategy for an uncertain world.</li>
-          <li><strong>Geopolitical and supply chain risk management</strong>Learn how to demonstrate &ldquo;digital sovereignty&rdquo; within a global marketplace. Understand how to navigate U.S. Entity List designations while staying off China&rsquo;s Unreliable Entity List. Ensure your operations and suppliers do not open your firm to reputational, legal, and commercial risks.</li>
-          <li><strong>Breach and regulatory crisis response</strong>When a breach or regulatory shock hits, understand who needs to hear what, from whom, and when, while addressing both public and nonpublic information about your firm.</li>
-          <li><strong>Advocacy strategy and campaigns</strong>Build localized advocacy strategies that establish your brand reputation around local jobs, local suppliers, and local economic impact.</li>
-        </ul>
+        <div class="rv-cards">
+          <div class="rv-card"><div class="rv-ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Cybersecurity &amp; digital regulatory strategy</h3><p>NIS2, DORA, the CRA and the AI Act &mdash; what they require, how they interact, and how compliance becomes a market advantage, not a cost.</p></div>
+          <div class="rv-card"><div class="rv-ico"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2 6a3 3 0 006 0z"/><path d="M19 7l-2 6a3 3 0 006 0z"/></svg></div><h3>Regulatory &amp; legislative strategy</h3><p>Regulatory action in one region triggers reactions in others. Design your firm&rsquo;s strategy for an uncertain, interdependent world.</p></div>
+          <div class="rv-card"><div class="rv-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 000 18 14 14 0 000-18"/></svg></div><h3>Geopolitical &amp; supply-chain risk</h3><p>Digital sovereignty, U.S. and Chinese entity lists, and supplier reputational, legal and commercial risk in a fragmenting market.</p></div>
+          <div class="rv-card"><div class="rv-ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg></div><h3>Breach &amp; regulatory crisis response</h3><p>When a breach or regulatory shock hits: who needs to hear what, from whom, and when &mdash; across public and nonpublic information.</p></div>
+          <div class="rv-card"><div class="rv-ico"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 001 1h3l6 4V6L7 10H4a1 1 0 00-1 1z"/><path d="M17 9a4 4 0 010 6"/></svg></div><h3>Advocacy strategy &amp; campaigns</h3><p>Localized advocacy built around local jobs, suppliers and economic impact &mdash; so your reputation travels with your footprint.</p></div>
+        </div>
         <p class="quiet">How we work together</p>
-        <ul class="list offers">
-          <li><strong>EU Cyber-Regulatory Readiness Review</strong>A fixed-scope assessment of your exposure under NIS2, DORA and the Cyber Resilience Act, with a prioritized action roadmap.</li>
-          <li><strong>Regulatory Strategy Retainer</strong>Ongoing counsel as the AI Act, CRA and sectoral rules land: horizon-scanning, position papers and institutional engagement.</li>
-          <li><strong>Board &amp; Executive Cyber Briefings</strong>A closed-door session or keynote that turns the cyber-regulatory landscape into the decisions your board must make.</li>
-          <li><strong>Breach &amp; Regulatory Crisis Support</strong>On-call counsel on disclosure, regulator communication and reputational management when an incident hits.</li>
-        </ul>
+        <div class="rv-cards">
+          <div class="rv-card"><div class="tag">Diagnostic</div><h3>EU Cyber-Regulatory Readiness Review</h3><p>A fixed-scope assessment of your exposure under NIS2, DORA and the CRA, with a prioritized action roadmap.</p></div>
+          <div class="rv-card"><div class="tag">Ongoing</div><h3>Regulatory Strategy Retainer</h3><p>Counsel as the AI Act, CRA and sectoral rules land: horizon-scanning, position papers and institutional engagement.</p></div>
+          <div class="rv-card"><div class="tag">Session</div><h3>Board &amp; Executive Cyber Briefings</h3><p>A closed-door session or keynote that turns the cyber-regulatory landscape into the decisions your board must make.</p></div>
+          <div class="rv-card"><div class="tag">On call</div><h3>Breach &amp; Regulatory Crisis Support</h3><p>Rapid counsel on disclosure, regulator communication and reputational management when an incident hits.</p></div>
+        </div>
       </div>
     </section>
 
