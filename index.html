@@ -192,6 +192,15 @@ footer p { max-width: 70ch; }
 .rv-card h3{margin:0 0 7px;font-size:16px;font-weight:600;color:var(--ink);}
 .rv-card p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0;}
 .rv-card .tag{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:9px;}
+.rv-reel{display:flex;align-items:center;justify-content:center;text-decoration:none;background:linear-gradient(120deg,#13294b 0,#1c3a63 45%,#13294b 100%);}
+.rv-reel::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 32% 30%,rgba(134,169,220,.28),transparent 58%);animation:rvdrift 7s ease-in-out infinite alternate;}
+@keyframes rvdrift{to{transform:translate(12%,9%) scale(1.12);}}
+.rv-play{width:60px;height:60px;border-radius:50%;background:rgba(245,246,248,.96);display:flex;align-items:center;justify-content:center;position:relative;z-index:2;box-shadow:0 12px 30px -10px rgba(0,0,0,.55);transition:transform .18s ease;}
+.rv-reel:hover .rv-play{transform:scale(1.07);}
+.rv-play svg{width:25px;height:25px;fill:var(--ink);stroke:none;margin-left:3px;}
+.rv-live{position:absolute;top:12px;left:14px;z-index:2;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#ff9b9b;}
+.rv-cap{position:absolute;left:14px;bottom:12px;z-index:2;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tile-muted);}
+@media(prefers-reduced-motion:reduce){.rv-reel::before{animation:none;}}
 </style>
 </head>
 <body>
@@ -223,9 +232,11 @@ footer p { max-width: 70ch; }
           <a class="rv-btn ghost" href="#watch">Watch the reel</a>
         </div>
       </div>
-      <div class="rv-reel">
-        <iframe src="https://www.youtube.com/embed/mLF1fyYps98?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=mLF1fyYps98&amp;controls=0&amp;modestbranding=1&amp;playsinline=1&amp;rel=0" title="Memo: Random teaser" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-      </div>
+      <a class="rv-reel" href="https://youtu.be/mLF1fyYps98" target="_blank" rel="noopener" aria-label="Watch the Memo: Random teaser">
+        <span class="rv-live">&#9679; Memo: Random</span>
+        <span class="rv-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="rv-cap">Watch the teaser</span>
+      </a>
     </div>
 
     <div class="rv-proof">
