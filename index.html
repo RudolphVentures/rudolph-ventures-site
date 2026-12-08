@@ -106,6 +106,16 @@ section { border-top: 1px solid var(--rule); padding-block: 40px; display: grid;
 .text { max-width: 58ch; min-width: 0; }
 .text p + p { margin-top: 14px; }
 .text .quiet { color: var(--muted); font-size: 15.5px; }
+.about-grid { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 680px) { .about-grid { grid-template-columns: 200px minmax(0, 1fr); gap: 32px; } }
+.about-photo { display: block; width: 100%; max-width: 200px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 14%; border-radius: 6px; border: 1px solid var(--rule); background: #fff; }
+.memo-thumb { position: relative; display: block; margin-top: 20px; overflow: hidden; border: 1px solid var(--rule); aspect-ratio: 16 / 9; background: var(--ink); }
+.memo-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+.memo-thumb:hover img { transform: scale(1.03); }
+.memo-play { position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; border-radius: 50%; background: rgba(245,246,248,.95); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px -10px rgba(0,0,0,.6); }
+.memo-play svg { width: 22px; height: 22px; fill: var(--ink); margin-left: 3px; }
+@media (prefers-reduced-motion: reduce) { .memo-thumb img { transition: none; } .memo-thumb:hover img { transform: none; } }
+.speak-cta { margin-top: 24px; }
 .text p.sub-label { margin: 56px 0 14px; padding-top: 36px; border-top: 1px solid var(--rule); font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 16px; font-size: 15.5px; }
 ul.list { list-style: none; margin: 0; padding: 0; }
@@ -180,8 +190,8 @@ footer p { max-width: 70ch; }
 .rv-reel{position:relative;background:var(--tile);border-radius:6px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 18px 44px -24px rgba(19,41,75,.55);}
 .rv-reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
 .rv-proof{background:var(--ink);border-radius:6px;padding:16px 22px;margin:4px 0 2px;}
-.rv-proof .inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px 20px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tile-muted);}
-.rv-proof .inner .k{color:var(--tile-ink);}
+.rv-proof .inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px 20px;font-family:var(--f-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--tile-ink);}
+.rv-proof .inner .k{color:var(--tile-muted);}
 .rv-proof .dot{opacity:.5;}
 #advisory .text{max-width:none;}
 .rv-cards{display:grid;grid-template-columns:1fr;gap:16px;margin-top:6px;}
@@ -277,6 +287,7 @@ footer p { max-width: 70ch; }
             </div>
           </div>
           <p>Explores geopolitical issues with expert analysis in a unique and interactive manner.</p>
+          <a class="memo-thumb" href="https://youtu.be/g4fXXYa7cM0" target="_blank" rel="noopener" aria-label="Watch Episode 2: How to Regulate AI?"><img src="https://i.ytimg.com/vi/g4fXXYa7cM0/hqdefault.jpg" alt="Memo: Random Episode 2 thumbnail" width="480" height="270" loading="lazy" decoding="async"><span class="memo-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a>
           <div class="memo-actions">
             <a href="https://memorandomshow.com/" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><rect x="16" y="6" width="68" height="88" stroke="currentColor" stroke-width="7.2"/><path d="M31 40 L50 29 L69 40" stroke="currentColor" stroke-width="6.6"/><line x1="31" y1="40" x2="69" y2="40" stroke="currentColor" stroke-width="6.4"/><line x1="28" y1="63" x2="72" y2="63" stroke="currentColor" stroke-width="7"/><line x1="24" y1="78" x2="76" y2="78" stroke="#14ADAD" stroke-width="6.8"/></svg>Visit website</a>
             <a href="https://www.youtube.com/@MemoRandomShow" target="_blank" rel="noopener">YouTube channel</a>
@@ -291,17 +302,18 @@ footer p { max-width: 70ch; }
       <div class="label">Speaking</div>
       <div class="text">
         <p>Keynotes, moderated panels and live tapings on cybersecurity policy, EU digital regulation and regulatory complexity, digital sovereignty, geopolitical uncertainty, transatlantic and U.S.-China relations, and technology competition between great powers.</p>
-        <p class="quiet">Signature talks</p>
+        <p class="quiet sub-label">Signature talks</p>
         <ul class="list">
-          <li><a href="/speaking#talks">The Regulatory Gauntlet: Turning Global Cyber Compliance Into Competitive Advantage</a></li>
-          <li><a href="/speaking#talks">Great-Power Tech Competition: What U.S.–China Rivalry Means for Industry</a></li>
-          <li><a href="/speaking#talks">Avoiding Digital Divorce: Sovereign Clouds and the Threat of a U.S. Kill Switch</a></li>
-          <li><a href="/speaking#talks">Inside the Situation Room: What the White House Taught Me About Leading Through Crisis</a></li>
-          <li><a href="/speaking#talks">Anatomy of a Breach: What the OPM Hack Teaches Us About Cyber Conflict in the AI Era</a></li>
-          <li><a href="/speaking#talks">The Digital Sovereignty Triad: What Europe’s Tech Rules Mean for Every Global Business</a></li>
+          <li><a href="/speaking#talks">The Regulatory Gauntlet</a><small>Turning Global Cyber Compliance Into Competitive Advantage</small></li>
+          <li><a href="/speaking#talks">Great-Power Tech Competition</a><small>What U.S.–China Rivalry Means for Industry</small></li>
+          <li><a href="/speaking#talks">Avoiding Digital Divorce</a><small>Sovereign Clouds and the Threat of a U.S. Kill Switch</small></li>
+          <li><a href="/speaking#talks">Inside the Situation Room</a><small>What the White House Taught Me About Leading Through Crisis</small></li>
+          <li><a href="/speaking#talks">Anatomy of a Breach</a><small>What the OPM Hack Teaches Us About Cyber Conflict in the AI Era</small></li>
+          <li><a href="/speaking#talks">The Digital Sovereignty Triad</a><small>What Europe’s Tech Rules Mean for Every Global Business</small></li>
         </ul>
         <p class="quiet">Past stages include the RSA Conference, IQT The Hague, S4, CyberWeek at Tel Aviv University, GovWare in Singapore and the World Emerging Security Forum in Seoul.</p>
         <p>See the <a href="/speaking">full speaking page</a> for signature talks, video and booking, <a href="/speaking#watch">watch the speaking reel</a>, or download the <a href="/Trevor_H_Rudolph_Speaker_One-Sheet.pdf">speaker one-sheet (PDF)</a>.</p>
+        <p class="speak-cta"><a class="rv-btn primary" href="#contact">Book Trevor to speak &rarr;</a></p>
       </div>
     </section>
 
@@ -345,8 +357,13 @@ footer p { max-width: 70ch; }
     <section id="about">
       <div class="label">About</div>
       <div class="text">
+        <div class="about-grid">
+          <img class="about-photo" src="/Trevor%20H.%20Rudolph%20Headshot%202025.jpg" alt="Trevor H. Rudolph" width="200" height="250" loading="lazy" decoding="async">
+          <div>
         <p>Trevor H. Rudolph is a global cybersecurity and technology policy executive whose career spans North America, Europe, and Asia. He architected the President&rsquo;s Cybersecurity National Action Plan as Chief of the White House&rsquo;s Cyber and National Security Unit at OMB, served as Chief Operating Officer of cybersecurity startup WhiteHawk, and was Schneider Electric&rsquo;s first Vice President for Global Digital Policy &amp; Regulation. He is a Senior Non-Resident Fellow at the Atlantic Council GeoTech Center, a two-time Federal 100 Award winner and a CISSP, and holds degrees from the College of William &amp; Mary and Georgetown University.</p>
         <div class="links"><a href="https://www.linkedin.com/in/trevor-h-rudolph/" target="_blank" rel="noopener">Trevor on LinkedIn</a></div>
+          </div>
+        </div>
       </div>
     </section>
 
