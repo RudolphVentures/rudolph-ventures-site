@@ -106,9 +106,23 @@ section { border-top: 1px solid var(--rule); padding-block: 40px; display: grid;
 .text { max-width: 58ch; min-width: 0; }
 .text p + p { margin-top: 14px; }
 .text .quiet { color: var(--muted); font-size: 15.5px; }
-.about-grid { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 680px) { .about-grid { grid-template-columns: 164px minmax(0, 1fr); gap: 28px; } }
-.about-photo { display: block; width: 100%; max-width: 164px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 14%; border-radius: 6px; border: 1px solid var(--rule); background: #fff; }
+.about-photo { display: block; width: 100%; max-width: 240px; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 12%; border-radius: 6px; border: 1px solid var(--rule); background: #fff; margin-top: 18px; }
+.text .memo-card { background: #173868; border-color: #173868; border-radius: 6px; color: #F5F6F8; }
+.text .memo-card .memo-logo { color: #F5F6F8; }
+.text .memo-card .memo-name { color: #F5F6F8; border-bottom-color: #14ADAD; letter-spacing: .03em; }
+.text .memo-card .memo-name:hover { color: #fff; border-bottom-color: #14ADAD; }
+.text .memo-card .memo-sub { color: #14ADAD; letter-spacing: .16em; font-size: 11.5px; }
+.text .memo-card > p { color: #F5F6F8; }
+.text .memo-card .memo-thumb { border-color: rgba(245,246,248,.25); }
+.text .memo-actions a { border-color: rgba(245,246,248,.35); color: #F5F6F8; }
+.text .memo-actions a:hover, .text .memo-actions a:focus-visible { border-color: #14ADAD; color: #fff; }
+.text .memo-actions a.memo-site { background: #14ADAD; border-color: #14ADAD; color: #102748; }
+.text .memo-actions a.memo-site:hover { background: #0E8F8F; border-color: #0E8F8F; color: #fff; }
+.text .memo-actions a.memo-yt { background: #FF0000; border-color: #FF0000; color: #fff; }
+.text .memo-actions a.memo-yt:hover { background: #cc0000; border-color: #cc0000; }
+.text .memo-actions a.memo-ep { grid-column: 1 / -1; border-color: #14ADAD; }
+.memo-prod { margin-top: 18px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8fa6c7; }
+.memo-ad .memo { letter-spacing: .03em; }
 .memo-thumb { position: relative; display: block; margin-top: 20px; overflow: hidden; border: 1px solid var(--rule); aspect-ratio: 16 / 9; background: var(--ink); }
 .memo-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
 .memo-thumb:hover img { transform: scale(1.03); }
@@ -284,16 +298,17 @@ footer p { max-width: 70ch; }
             <a class="memo-logo" href="https://memorandomshow.com/" target="_blank" rel="noopener" aria-label="Memo: Random"><svg class="memo-mark" viewBox="0 0 100 100" fill="none" role="img" aria-label="Memo: Random logo"><rect x="16" y="6" width="68" height="88" stroke="currentColor" stroke-width="3"/><path d="M33 37 L50 28 L67 37" stroke="currentColor" stroke-width="2.3"/><line x1="33" y1="37" x2="67" y2="37" stroke="currentColor" stroke-width="2.2"/><line x1="38" y1="39" x2="38" y2="63" stroke="currentColor" stroke-width="2"/><line x1="45" y1="39" x2="45" y2="63" stroke="currentColor" stroke-width="2"/><line x1="55" y1="39" x2="55" y2="63" stroke="currentColor" stroke-width="2"/><line x1="62" y1="39" x2="62" y2="63" stroke="currentColor" stroke-width="2"/><line x1="30" y1="63" x2="70" y2="63" stroke="currentColor" stroke-width="2.6"/><line x1="24" y1="72" x2="76" y2="72" stroke="#14ADAD" stroke-width="1.8"/><line x1="24" y1="79" x2="52" y2="79" stroke="#14ADAD" stroke-width="1.8"/><line x1="24" y1="86" x2="40" y2="86" stroke="#14ADAD" stroke-width="1.8"/></svg></a>
             <div>
               <a class="memo memo-name" href="https://memorandomshow.com/" target="_blank" rel="noopener">Memo: Random</a>
-              <div class="memo-sub">An independent production of Rudolph Ventures</div>
+              <div class="memo-sub">An Interactive Geopolitical Talk Show.</div>
             </div>
           </div>
-          <p>Explores geopolitical issues with expert analysis in a unique and interactive manner.</p>
+          <p>Memo: Random covers geopolitics in a unique and interactive way with expert analysis and audience engagement that gives you a voice in geopolitics.</p>
           <a class="memo-thumb" href="https://youtu.be/g4fXXYa7cM0" target="_blank" rel="noopener" aria-label="Watch Episode 2: How to Regulate AI?"><img src="https://i.ytimg.com/vi/g4fXXYa7cM0/hqdefault.jpg" alt="Memo: Random Episode 2 thumbnail" width="480" height="270" loading="lazy" decoding="async"><span class="memo-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a>
           <div class="memo-actions">
-            <a href="https://memorandomshow.com/" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><rect x="16" y="6" width="68" height="88" stroke="currentColor" stroke-width="7.2"/><path d="M31 40 L50 29 L69 40" stroke="currentColor" stroke-width="6.6"/><line x1="31" y1="40" x2="69" y2="40" stroke="currentColor" stroke-width="6.4"/><line x1="28" y1="63" x2="72" y2="63" stroke="currentColor" stroke-width="7"/><line x1="24" y1="78" x2="76" y2="78" stroke="#14ADAD" stroke-width="6.8"/></svg>Visit website</a>
-            <a href="https://www.youtube.com/@MemoRandomShow" target="_blank" rel="noopener">YouTube channel</a>
-            <a href="https://youtu.be/g4fXXYa7cM0" target="_blank" rel="noopener" style="grid-column:1/-1;border-color:var(--accent);color:var(--ink)">Watch Episode 2: How to Regulate AI?</a>
+            <a class="memo-site" href="https://memorandomshow.com/" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><rect x="16" y="6" width="68" height="88" stroke="currentColor" stroke-width="7.2"/><path d="M31 40 L50 29 L69 40" stroke="currentColor" stroke-width="6.6"/><line x1="31" y1="40" x2="69" y2="40" stroke="currentColor" stroke-width="6.4"/><line x1="28" y1="63" x2="72" y2="63" stroke="currentColor" stroke-width="7"/><line x1="24" y1="78" x2="76" y2="78" stroke="#14ADAD" stroke-width="6.8"/></svg>Visit website</a>
+            <a class="memo-yt" href="https://www.youtube.com/@MemoRandomShow" target="_blank" rel="noopener">Subscribe on YouTube</a>
+            <a class="memo-ep" href="https://youtu.be/g4fXXYa7cM0" target="_blank" rel="noopener">Watch Episode 2: How to Regulate AI?</a>
           </div>
+          <div class="memo-prod">A production of Rudolph Ventures.</div>
         </div>
         <p class="memo-ad">Advertise your brand or campaign on the next episode of <a class="memo" href="https://memorandomshow.com/" target="_blank" rel="noopener">Memo: Random</a>. <a class="inquire" href="#contact">Inquire</a></p>
       </div>
@@ -356,15 +371,12 @@ footer p { max-width: 70ch; }
     </section>
 
     <section id="about">
-      <div class="label">About</div>
+      <div class="label">About
+        <img class="about-photo" src="/Trevor%20H.%20Rudolph%20Headshot%202025.jpg" alt="Trevor H. Rudolph" width="200" height="267" loading="lazy" decoding="async">
+      </div>
       <div class="text">
-        <div class="about-grid">
-          <img class="about-photo" src="/Trevor%20H.%20Rudolph%20Headshot%202025.jpg" alt="Trevor H. Rudolph" width="200" height="250" loading="lazy" decoding="async">
-          <div>
         <p>Trevor H. Rudolph is a global cybersecurity and technology policy executive whose career spans North America, Europe, and Asia. He architected the President&rsquo;s Cybersecurity National Action Plan as Chief of the White House&rsquo;s Cyber and National Security Unit at OMB, served as Chief Operating Officer of cybersecurity startup WhiteHawk, and was Schneider Electric&rsquo;s first Vice President for Global Digital Policy &amp; Regulation. He is a Senior Non-Resident Fellow at the Atlantic Council GeoTech Center, a two-time Federal 100 Award winner and a CISSP, and holds degrees from the College of William &amp; Mary and Georgetown University.</p>
         <div class="links"><a href="https://www.linkedin.com/in/trevor-h-rudolph/" target="_blank" rel="noopener">Trevor on LinkedIn</a></div>
-          </div>
-        </div>
       </div>
     </section>
 
