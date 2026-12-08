@@ -106,7 +106,14 @@ section { border-top: 1px solid var(--rule); padding-block: 40px; display: grid;
 .text { max-width: 58ch; min-width: 0; }
 .text p + p { margin-top: 14px; }
 .text .quiet { color: var(--muted); font-size: 15.5px; }
-.about-photo { display: block; width: 100%; height: auto; max-width: 320px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; border-radius: 6px; border: 1px solid var(--rule); background: #fff; margin-top: 18px; }
+.about-fig { position: relative; width: 100%; max-width: 320px; aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; border: 1px solid var(--rule); background: #fff; }
+.about-photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 12%; }
+@media (min-width: 760px) {
+  #about { grid-template-areas: "label ." "fig text"; grid-template-rows: auto 1fr; row-gap: 18px; }
+  #about .label { grid-area: label; }
+  #about .about-fig { grid-area: fig; max-width: none; aspect-ratio: auto; align-self: stretch; min-height: 260px; }
+  #about .text { grid-area: text; }
+}
 .text .memo-card { background: #173868; border-color: #173868; border-radius: 6px; color: #F5F6F8; }
 .text .memo-card .memo-logo { color: #F5F6F8; }
 .text .memo-card .memo-name { color: #F5F6F8; border-bottom-color: #14ADAD; letter-spacing: .03em; }
@@ -123,7 +130,6 @@ section { border-top: 1px solid var(--rule); padding-block: 40px; display: grid;
 .text .memo-actions a.memo-ep { grid-column: 1 / -1; border-color: #14ADAD; }
 @media (min-width: 860px) { .wrap .hero { grid-template-columns: .9fr 1.1fr; gap: 44px; } }
 @media (min-width: 1100px) { .wrap .hero .rv-reel { margin-right: -48px; } }
-@media (min-width: 760px) { .about-photo { max-width: none; aspect-ratio: 3 / 4; } }
 @media (min-width: 900px) { section { grid-template-columns: 240px minmax(0, 1fr); } }
 .text .memo-actions { max-width: none; }
 .memo-prod { margin-top: 18px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8fa6c7; }
@@ -377,9 +383,8 @@ footer p { max-width: 70ch; }
     </section>
 
     <section id="about">
-      <div class="label">About
-        <img class="about-photo" src="/Trevor%20H.%20Rudolph%20Headshot%202025.jpg" alt="Trevor H. Rudolph" width="200" height="267" loading="lazy" decoding="async">
-      </div>
+      <div class="label">About</div>
+      <div class="about-fig"><img class="about-photo" src="/Trevor%20H.%20Rudolph%20Headshot%202025.jpg" alt="Trevor H. Rudolph" width="240" height="351" loading="lazy" decoding="async"></div>
       <div class="text">
         <p>Trevor H. Rudolph is a global cybersecurity and technology policy executive whose career spans North America, Europe, and Asia. He architected the President&rsquo;s Cybersecurity National Action Plan as Chief of the White House&rsquo;s Cyber and National Security Unit at OMB, served as Chief Operating Officer of cybersecurity startup WhiteHawk, and was Schneider Electric&rsquo;s first Vice President for Global Digital Policy &amp; Regulation. He is a Senior Non-Resident Fellow at the Atlantic Council GeoTech Center, a two-time Federal 100 Award winner and a CISSP, and holds degrees from the College of William &amp; Mary and Georgetown University.</p>
         <div class="links"><a href="https://www.linkedin.com/in/trevor-h-rudolph/" target="_blank" rel="noopener">Trevor on LinkedIn</a></div>
